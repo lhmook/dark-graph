@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dark-graph.vercel.app/sitemap.xml
+Sitemap: https://dark-graph-mu.vercel.app/sitemap.xml
