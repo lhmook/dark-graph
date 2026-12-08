@@ -1,13 +1,132 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>dark-graph</title>
+
+    <!-- Primary SEO -->
+    <title>다크(DARK) 가계도·인물관계도 그래프 — 시즌별 스포일러 필터</title>
+    <meta
+      name="description"
+      content="넷플릭스 다크(DARK) 시즌 1~3 인물관계도를 인터랙티브 그래프로 시각화한 사이트. 시즌별 스포일러 필터로 니엘센·칸발트·도플러·티데만 4대 가문의 얽힌 가계도와 시간 여행으로 이어지는 동일 인물을 안전하게 확인하세요."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://dark-graph.vercel.app/" />
+    <meta name="theme-color" content="#18181b" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph (KakaoTalk / Facebook / Discord 링크 미리보기) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="다크 가계도 그래프 (DARK Family Tree)" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="다크(DARK) 가계도·인물관계도 그래프" />
+    <meta property="og:description" content="시즌별 스포일러 필터로 넷플릭스 다크의 복잡한 인물관계를 한눈에. 시즌 1~3, 4대 가문 관계망 시각화." />
+    <meta property="og:url" content="https://dark-graph.vercel.app/" />
+    <meta property="og:image" content="https://dark-graph.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="다크(DARK) 가계도·인물관계도 그래프 미리보기 이미지" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="다크(DARK) 가계도·인물관계도 그래프" />
+    <meta name="twitter:description" content="시즌별 스포일러 필터로 넷플릭스 다크의 복잡한 인물관계를 한눈에." />
+    <meta name="twitter:image" content="https://dark-graph.vercel.app/og-image.png" />
+
+    <!-- Performance hints (인물 이미지 호스트) -->
+    <link rel="preconnect" href="https://static.wikia.nocookie.net" />
+    <link rel="dns-prefetch" href="https://api.dicebear.com" />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "@id": "https://dark-graph.vercel.app/#webapp",
+            "name": "다크(DARK) 가계도·인물관계도 그래프",
+            "alternateName": ["DARK Family Tree Graph", "다크 가계도", "다크 인물관계도"],
+            "url": "https://dark-graph.vercel.app/",
+            "description": "넷플릭스 다크(DARK) 시즌 1~3 인물관계도를 인터랙티브 그래프로 시각화한 사이트. 시즌별 스포일러 필터와 4대 가문(니엘센·칸발트·도플러·티데만) 가계도, 시간 여행에 따른 동일 인물 관계를 한눈에 확인할 수 있습니다.",
+            "applicationCategory": "EntertainmentApplication",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "inLanguage": "ko",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+            "about": {
+              "@type": "TVSeries",
+              "name": "Dark",
+              "alternateName": "다크",
+              "numberOfSeasons": 3
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://dark-graph.vercel.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "다크(DARK) 가계도는 왜 이렇게 복잡한가요?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "넷플릭스 다크는 시간 여행 때문에 니엘센·칸발트·도플러·티데만 4대 가문의 혈통이 1953년부터 2053년까지 여러 시대에 걸쳐 얽힙니다. 인물이 시간을 넘나들면서 부모이자 자식이 되는 역설까지 존재하기 때문에, 관계도를 그래프로 시각화하면 훨씬 쉽게 이해할 수 있습니다."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "스포일러 없이 다크 인물관계도를 볼 수 있나요?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "네. 다크 가계도 그래프는 시즌 1~3 필터를 제공하여 시청 진행도에 맞춰 아직 밝혀지지 않은 인물과 관계를 숨깁니다. 시즌 1만 시청했다면 시즌 1 필터를 선택해 안심하고 관계도를 확인할 수 있습니다."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "다크 시즌 3까지 인물 관계가 모두 반영되어 있나요?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "시즌 1과 2는 완벽하게 반영되어 있고, 시즌 3은 아담의 세계와 이브의 세계, 근원 세계를 포함한 관계 데이터가 작성되어 있습니다. 시즌 3 필터를 선택하면 평행 세계까지 확장된 관계망을 확인할 수 있습니다."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "니엘센, 칸발트, 도플러, 티데만 가문은 어떻게 연결되나요?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "미켈이 과거로 떠나 미하엘이 되는 것을 시작으로 요나스와 마르타를 비롯한 주요 인물들의 결혼·연인·출생 관계가 가문 사이를 가로지릅니다. 관계도에서 가문별 색상(니엘센 파랑, 칸발트 빨강, 도플러 골드, 티데만 보라)으로 구분해 혈통을 추적할 수 있습니다."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
+    <h1 style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;">
+      넷플릭스 다크(DARK) 가계도·인물관계도 그래프 — 시즌별 스포일러 필터
+    </h1>
     <div id="root"></div>
+    <noscript>
+      <div style="max-width:720px;margin:0 auto;padding:48px 24px;font-family:system-ui,-apple-system,sans-serif;color:#e4e4e7;background:#18181b;line-height:1.7;">
+        <h2 style="font-size:1.4rem;color:#facc15;margin:0 0 12px;">다크(DARK) 가계도·인물관계도 그래프</h2>
+        <p>넷플릭스 다크(DARK) 시즌 1~3의 인물관계도를 인터랙티브 그래프로 시각화한 사이트입니다. 시즌별 스포일러 필터, 가문·연도·세계별 탐색 기능을 사용하려면 자바스크립트를 활성화해주세요.</p>
+        <h3 style="font-size:1.05rem;margin:24px 0 8px;">다크 4대 가문과 주요 인물</h3>
+        <ul style="padding-left:20px;margin:0;">
+          <li><strong>니엘센(Nielsen)</strong> — 울리히, 카타리나, 마그누스, 마르타, 미켈, 트론테, 야나, 아그네스, 마즈</li>
+          <li><strong>칸발트(Kahnwald)</strong> — 요나스, 한나, 미하엘, 이네스, 아담</li>
+          <li><strong>도플러(Doppler)</strong> — 샤를로테, 페터, 프란치스카, 엘리자베트, 헬게, 베른트, 그레타, 노아</li>
+          <li><strong>티데만(Tiedemann)</strong> — 클라우디아, 에곤, 도리스, 레기나, 알렉산더, 바르토시, 실리야</li>
+        </ul>
+        <p>이 밖에도 탄하우스, 마레크, 소냐, 이브, 알트 마르타, 언노운 등 시간 여행과 평행 세계(아담의 세계·이브의 세계·근원 세계)의 인물 관계를 그래프에서 확인할 수 있습니다.</p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
